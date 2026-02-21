@@ -1364,6 +1364,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.string "merchant_website"
     t.string "name"
     t.text "notes"
+    t.string "paid_by"
     t.string "price"
     t.string "qty"
     t.string "resource_type"
@@ -1439,6 +1440,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.string "entity_type_col_label"
     t.string "error"
     t.jsonb "error_details", default: {}, null: false
+    t.string "category_parent_col_label"
     t.string "exchange_operating_mic_col_label"
     t.jsonb "expected_record_counts", default: {}, null: false
     t.jsonb "extracted_data"
@@ -1449,6 +1451,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.string "normalized_csv_str"
     t.string "notes_col_label"
     t.string "number_format"
+    t.string "paid_by_col_label"
     t.string "price_col_label"
     t.string "qty_col_label"
     t.string "raw_file_str"
