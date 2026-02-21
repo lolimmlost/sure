@@ -181,8 +181,20 @@ class TransactionsController < ApplicationController
   def update
     rule_input = @entry.rule_input_snapshot
     previous_account = @entry.account
+    permitted_params = permitted_entry_params
 
-    if @entry.update(permitted_entry_params)
+    # FORK: moving an entry to another account needs write access to the target
+    if permitted_params[:account_id].present? && permitted_params[:account_id] != @entry.account_id
+      target_account = Current.user.accessible_accounts.find_by(id: permitted_params[:account_id])
+      unless target_account
+        flash[:alert] = "Account not found"
+        redirect_back_or_to transactions_path
+        return
+      end
+      return unless require_account_permission!(target_account)
+    end
+
+    if @entry.update(permitted_params)
       sync_needed = @entry.saved_changes_affect_balances?
       transaction = @entry.transaction
       transaction.record_category_usage!
