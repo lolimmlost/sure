@@ -1452,6 +1452,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.string "notes_col_label"
     t.string "number_format"
     t.string "paid_by_col_label"
+    t.text "positions_file_str"
     t.string "price_col_label"
     t.string "qty_col_label"
     t.string "raw_file_str"
