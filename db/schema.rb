@@ -2039,6 +2039,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.string "plaid_id", null: false
     t.string "plaid_region", default: "us", null: false
     t.jsonb "raw_institution_payload", default: {}
+    t.string "excluded_account_masks", default: [], array: true
     t.jsonb "raw_payload", default: {}
     t.boolean "scheduled_for_deletion", default: false
     t.string "status", default: "good", null: false

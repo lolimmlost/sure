@@ -18,6 +18,8 @@ class PlaidItem::AccountsSnapshot
       imported = plaid_item.plaid_accounts.pluck(:plaid_id)
 
       plaid_provider.get_item_accounts(plaid_item.access_token).accounts.select do |account|
+        # FORK: drop ghost sub-accounts the user excluded by mask
+        next false if plaid_item.account_mask_excluded?(account.mask)
         next true if imported.include?(account.account_id)
         next true if account.balances&.current.present? || account.balances&.available.present?
 
