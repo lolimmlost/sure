@@ -848,14 +848,6 @@ class Entry < ApplicationRecord
     end
   end
 
-  private
-
-    def account_not_changed_when_linked
-      if external_id.present?
-        errors.add(:account_id, "cannot be changed for provider-linked entries")
-      end
-    end
-
   class << self
     # `family` is positional (not a keyword) on purpose: several callers pass
     # the filters as a bare keyword-style hash (`search(status: [...])`), and
@@ -1161,6 +1153,12 @@ class Entry < ApplicationRecord
     # @return [Date]
     def track_earliest_saved_date
       @earliest_saved_date = [ @earliest_saved_date, date_before_last_save ].compact.min
+    end
+
+    def account_not_changed_when_linked
+      if external_id.present?
+        errors.add(:account_id, "cannot be changed for provider-linked entries")
+      end
     end
 
     def cannot_unexclude_split_parent
