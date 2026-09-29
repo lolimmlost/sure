@@ -1585,6 +1585,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_100000) do
     t.integer "last_restock_qty"
     t.text "notes"
     t.uuid "mealie_food_id"
+    t.date "expires_on"
+    t.string "location"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["family_id", "category"], name: "index_inventory_items_on_family_id_and_category"
