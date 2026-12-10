@@ -45,6 +45,14 @@ class PlaidItemTest < ActiveSupport::TestCase
     end
   end
 
+  test "get_update_link_token enables account selection so dropped accounts can be re-shared" do
+    Family.any_instance.expects(:get_link_token)
+      .with(has_entries(access_token: @plaid_item.access_token, account_selection: true))
+      .returns("link-token")
+
+    assert_equal "link-token", @plaid_item.get_update_link_token(webhooks_url: "https://x", redirect_url: "https://x")
+  end
+
   test "get_update_link_token marks item as requires_update and returns nil on ITEM_NOT_FOUND" do
     error_response = { "error_code" => "ITEM_NOT_FOUND", "error_message" => "not found" }.to_json
     Family.any_instance.expects(:get_link_token).raises(

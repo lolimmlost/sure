@@ -49,15 +49,15 @@
 
         <% if Current.user&.admin? %>
           <div class="flex items-center gap-2">
-            <% if plaid_item.requires_update? %>
-              <%= render DS::Link.new(
-                text: t(".update"),
-                icon: "refresh-cw",
-                variant: "secondary",
-                href: edit_plaid_item_path(plaid_item),
-                frame: "modal"
-              ) %>
-            <% elsif Rails.env.development? %>
+            <%= render DS::Link.new(
+              text: plaid_item.requires_update? ? t(".update") : t(".reconnect"),
+              icon: "refresh-cw",
+              variant: "secondary",
+              href: edit_plaid_item_path(plaid_item),
+              frame: "modal"
+            ) %>
+
+            <% if Rails.env.development? && !plaid_item.requires_update? %>
               <%= icon(
                 "refresh-cw",
                 as_button: true,

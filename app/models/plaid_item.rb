@@ -41,7 +41,8 @@ class PlaidItem < ApplicationRecord
       webhooks_url: webhooks_url,
       redirect_url: redirect_url,
       region: plaid_region,
-      access_token: access_token
+      access_token: access_token,
+      account_selection: true
     )
   rescue Plaid::ApiError => e
     error_body = begin
