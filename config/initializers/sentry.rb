@@ -8,10 +8,10 @@ if ENV["SENTRY_DSN"].present?
     # Send what Rails.error reports: off by default in sentry-rails, so handled errors reached no one.
     config.rails.register_error_subscriber = true
 
-    # Enable sending logs to Sentry
-    config.enable_logs = true
-    # Patch Ruby logger to forward logs
-    config.enabled_patches = [ :logger ]
+    # FORK: no log forwarding. With enable_logs and the :logger patch every
+    # info-level Rails log line went to Sentry unscrubbed (Plaid item IDs,
+    # upload filenames). Errors and traces still go.
+    config.enable_logs = false
 
     # Set traces_sample_rate to 1.0 to capture 100%
     # of transactions for performance monitoring.
