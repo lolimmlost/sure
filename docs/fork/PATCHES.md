@@ -28,6 +28,7 @@ listed and cherry-picked with the `--grep` above. Older commits are listed by ha
 | `config/routes.rb` | inventory + API routes | New fork routes are marked with a `# FORK:` comment |
 | `config/schedule.yml` | `mealie_sync` cron | Append-only |
 | `docs/api/openapi.yaml` | inventory paths (generated) | Take upstream's file, re-run `rake rswag:specs:swaggerize`. The committed file lagged upstream specs by 11 hunks on 2026-09-29 |
+| `config/initializers/sentry.rb` | log forwarding off (`enable_logs = false`, no `:logger` patch) | Keep it off if upstream changes the block; marked `# FORK:` |
 | `app/models/family.rb` | `has_many :inventory_items` | One line |
 | `app/views/layouts/application.html.erb` + `config/locales/views/layout/en.yml` | Inventory nav entry | Small, re-apply by hand |
 
