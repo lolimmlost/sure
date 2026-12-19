@@ -32,6 +32,16 @@ class Provider::PlaidTest < ActiveSupport::TestCase
     end
   end
 
+  test "omits redirect_uri Plaid would reject, keeps https and localhost" do
+    sent = []
+    @plaid.client.stubs(:link_token_create).with { |req| sent << req.redirect_uri }.returns(OpenStruct.new(link_token: "t"))
+
+    [ "http://10.0.0.5:3000/accounts", "https://sure.example.com/accounts", @redirect_url ].each do |url|
+      @plaid.get_link_token(user_id: "u", webhooks_url: "https://example.com/webhooks", redirect_url: url)
+    end
+
+    assert_equal [ nil, "https://sure.example.com/accounts", @redirect_url ], sent
+
   test "requests liability products only for liability account types" do
     request = mock
     Plaid::LinkTokenCreateRequest.expects(:new).with do |params|
