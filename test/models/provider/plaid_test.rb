@@ -41,6 +41,7 @@ class Provider::PlaidTest < ActiveSupport::TestCase
     end
 
     assert_equal [ nil, "https://sure.example.com/accounts", @redirect_url ], sent
+  end
 
   test "requests liability products only for liability account types" do
     request = mock
