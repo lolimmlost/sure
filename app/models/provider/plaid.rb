@@ -49,9 +49,14 @@ class Provider::Plaid
       country_codes: country_codes,
       language: "en",
       webhook: webhooks_url,
-      redirect_uri: redirect_url,
       transactions: { days_requested: MAX_HISTORY_DAYS }
     }
+
+    # Plaid rejects non-HTTPS redirect URIs outside Sandbox (localhost is the
+    # one exception). A self-hosted instance reached over plain LAN HTTP would
+    # otherwise fail every link token request, so the Link modal never opens.
+    # redirect_uri is optional: without it Plaid runs OAuth in a popup.
+    request_params[:redirect_uri] = redirect_url if plaid_accepts_redirect_uri?(redirect_url)
 
     if access_token.present?
       request_params[:access_token] = access_token
@@ -201,6 +206,13 @@ class Provider::Plaid
       return [] if eu?
 
       SUPPORTED_PLAID_PRODUCTS - [ get_primary_product(accountable_type) ]
+    end
+
+    def plaid_accepts_redirect_uri?(url)
+      uri = URI.parse(url.to_s)
+      uri.scheme == "https" || (uri.scheme == "http" && uri.host == "localhost")
+    rescue URI::InvalidURIError
+      false
     end
 
     def eu?
