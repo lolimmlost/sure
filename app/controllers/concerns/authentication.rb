@@ -114,13 +114,8 @@ module Authentication
     def set_sentry_user
       return unless defined?(Sentry) && ENV["SENTRY_DSN"].present?
 
-      if Current.user
-        Sentry.set_user(
-          id: Current.user.id,
-          email: Current.user.email,
-          username: Current.user.display_name,
-          ip_address: Current.ip_address
-        )
-      end
+      # FORK: the user's id only. Email, display name and IP address stay out
+      # of Sentry, which keeps events for months outside this app.
+      Sentry.set_user(id: Current.user.id) if Current.user
     end
 end
