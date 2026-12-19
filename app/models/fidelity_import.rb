@@ -4,15 +4,15 @@ class FidelityImport < Import
   # Action prefix → [entity_type, activity_label]
   # entity_type: "trade" or "transaction" or "skip"
   ACTION_MAP = {
-    "REINVESTMENT"                => ["trade", "Reinvestment"],
-    "YOU BOUGHT"                  => ["trade", "Buy"],
-    "YOU SOLD"                    => ["trade", "Sell"],
-    "DIVIDEND RECEIVED"           => ["transaction", "Dividend"],
-    "SHORT-TERM CAP GAIN"        => ["transaction", "Dividend"],
-    "LONG-TERM CAP GAIN"         => ["transaction", "Dividend"],
-    "DISTRIBUTION"                => ["transaction", "Dividend"],
-    "FEE CHARGED"                 => ["transaction", "Fee"],
-    "Electronic Funds Transfer"   => ["transaction", "Transfer"],
+    "REINVESTMENT"                => [ "trade", "Reinvestment" ],
+    "YOU BOUGHT"                  => [ "trade", "Buy" ],
+    "YOU SOLD"                    => [ "trade", "Sell" ],
+    "DIVIDEND RECEIVED"           => [ "transaction", "Dividend" ],
+    "SHORT-TERM CAP GAIN"        => [ "transaction", "Dividend" ],
+    "LONG-TERM CAP GAIN"         => [ "transaction", "Dividend" ],
+    "DISTRIBUTION"                => [ "transaction", "Dividend" ],
+    "FEE CHARGED"                 => [ "transaction", "Fee" ],
+    "Electronic Funds Transfer"   => [ "transaction", "Transfer" ]
   }.freeze
 
   def generate_rows_from_csv
@@ -420,7 +420,7 @@ class FidelityImport < Import
       ACTION_MAP.each do |prefix, result|
         return result if action.start_with?(prefix)
       end
-      ["skip", nil]
+      [ "skip", nil ]
     end
 
     def build_row_name(action, ticker, activity_label)
@@ -469,7 +469,7 @@ class FidelityImport < Import
     def row_date_range
       dates = rows.filter_map { |r| Date.strptime(r.date, date_format) rescue nil }
       return nil if dates.empty?
-      [dates.min, dates.max]
+      [ dates.min, dates.max ]
     end
 
     def duplicate_entry?(existing_set, date, amount, ticker)
