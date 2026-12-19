@@ -4,10 +4,29 @@ Everything on our deploy branch that is **not** in `we-promise/sure`. Use this w
 newer upstream: cherry-pick topic by topic, in the order listed, and resolve conflicts per topic.
 
 - Upstream: `upstream` = https://github.com/we-promise/sure.git
-- Deploy branch: `origin/main` (Coolify **auto-deploys on push**; `bin/docker-entrypoint` runs
-  `db:prepare`, so any migration on `main` runs against prod on the next boot)
-- Working branch: `pantry-rebased` (== `origin/main` as of 2026-09-29, `73e63a1d7`)
-- Last rebase base: upstream `5accc90a8`. Upstream was 415 commits ahead on 2026-09-29.
+- Deploy branch: `origin/feature/inventory-expiry-ha` (Coolify **auto-deploys on push**;
+  `bin/docker-entrypoint` runs `db:prepare`, so any migration on it runs against prod on the next boot)
+- Last catch-up: 2026-12-18, branch `upstream-catchup-20261218` = upstream `fcdf6bb7c` + 42 replayed
+  fork commits + fixes. Upstream was 2,095 commits ahead. Rollback point: tag
+  `deploy/pre-upstream-20261218` (`b3a03be53`), image `sure:rollback-pre-upstream-20261218` on .227.
+
+## 2026-12-18 catch-up notes
+
+- **Dropped (upstream has it):** `74010be8c` get_holdings scoping, `a40cedac2` money-input step (field
+  is a text input now), `ecbd82d43` budget FX nearest rate (`ExchangeRate.rate_sql`), `aeed7d0db`
+  Reconnect account selection (upstream's "add accounts" button on healthy items).
+- **Migration collision:** fork `20260929120000` (inventory expiry) == upstream
+  RemoveDeadAccountIdentifierColumns. Fork's moved to `20261218120000` (guarded), plus
+  `20261218120100` re-runs upstream's column removal (guarded) because prod recorded the version.
+- **compose.example.yml stays the fork's:** prod's DB volume is Postgres 16; upstream defaults to
+  Postgres 18 with a different data path (`/var/lib/postgresql`). Don't take upstream's file without a
+  planned PG upgrade.
+- **Encryption turns on after this deploy:** upstream derives AR encryption keys from SECRET_KEY_BASE
+  (same derivation as before), reads legacy plaintext until `security:backfill_encryption` runs.
+- `TransactionsController#update`: the fork's account-move guard now uses
+  `Current.user.accessible_accounts` + `require_account_permission!` (upstream added account sharing).
+- Plaid `redirect_uri` skip (`b3a03be53`) re-applied onto upstream's restructured `get_link_token`.
+
 
 ## How to find fork commits
 

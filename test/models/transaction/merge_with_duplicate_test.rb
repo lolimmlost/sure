@@ -176,7 +176,8 @@ class Transaction::MergeWithDuplicateTest < ActiveSupport::TestCase
 
   test "returns false and does not destroy pending entry when posted entry is on a different account" do
     other_account = accounts(:credit_card)
-    @posted_entry.update!(account: other_account)
+    # FORK: provider-linked entries reject account changes, so move it directly
+    @posted_entry.update_column(:account_id, other_account.id)
 
     result = nil
     assert_no_difference "Entry.count" do

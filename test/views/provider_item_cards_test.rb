@@ -8,7 +8,11 @@ require "test_helper"
 class ProviderItemCardsTest < ActiveSupport::TestCase
   # The on-chain wallet's _item partial is its Settings > Providers row; its
   # accounts-page card is _wallet_card, checked separately below.
-  NOT_CARDS = %w[app/views/onchain_wallet_items/_onchain_wallet_item.html.erb].freeze
+  # FORK: inventory_items is the pantry list, not a provider connection.
+  NOT_CARDS = %w[
+    app/views/onchain_wallet_items/_onchain_wallet_item.html.erb
+    app/views/inventory_items/_inventory_item.html.erb
+  ].freeze
 
   CARDS = Dir[Rails.root.join("app/views/*_items/_*_item.html.erb")].map { |path| path.delete_prefix("#{Rails.root}/") }.sort - NOT_CARDS
 

@@ -149,5 +149,6 @@ backfill_account_logos:
 mealie_sync:
   cron: "0 7 * * *" # daily at 7:00 AM UTC (~midnight Pacific)
   class: "MealieSyncJob"
+  active_job: true
   queue: "low_priority"
   description: "Pulls Mealie foods + recipes into local cache for pantry recipe matching"

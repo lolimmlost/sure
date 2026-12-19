@@ -124,8 +124,9 @@ class ImportsControllerTest < ActionDispatch::IntegrationTest
     assert_select "button", text: "Import from Actual Budget", count: 1
     assert_select "button", text: "Import from Quicken (QIF)", count: 1
     assert_select "button", text: "Import from YNAB", count: 1
-    assert_select "span", text: "Import accounts first to unlock this option.", count: 2
-    assert_select "div[aria-disabled=true]", count: 2
+    # FORK: Buddy and Fidelity imports also need an account (2 upstream + 2 fork)
+    assert_select "span", text: "Import accounts first to unlock this option.", count: 4
+    assert_select "div[aria-disabled=true]", count: 4
   end
 
   test "creates import" do
